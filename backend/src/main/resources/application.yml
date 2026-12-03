@@ -37,7 +37,8 @@ spring:
         host: ${QDRANT_HOST:localhost}
         port: ${QDRANT_PORT:6334}
         collection-name: product_vectors
-        initialize-schema: true
+        initialize-schema: false
+        dimensions: 1536
 
 app:
   jwt:

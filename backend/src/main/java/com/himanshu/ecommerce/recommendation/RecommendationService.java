@@ -77,9 +77,7 @@ public class RecommendationService {
         if (store == null) return Collections.emptyList();
         try {
             Product base = products.byId(productId);
-            List<Document> docs = store.similaritySearch(SearchRequest.builder()
-                    .query(base.getName() + " " + base.getDescription())
-                    .topK(12).build());
+            List<Document> docs = store.similaritySearch(base.getName() + " " + base.getDescription());
             return docs.stream()
                     .map(d -> d.getMetadata().get("productId"))
                     .filter(Objects::nonNull)

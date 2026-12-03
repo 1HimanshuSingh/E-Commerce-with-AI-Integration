@@ -2,6 +2,7 @@ package com.himanshu.ecommerce.cart;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.springframework.beans.factory.annotation.Qualifier;
 import com.himanshu.ecommerce.catalog.Product;
 import com.himanshu.ecommerce.catalog.ProductService;
 import org.springframework.data.redis.core.RedisTemplate;
@@ -20,7 +21,7 @@ public class CartService {
     private final ObjectMapper mapper;
     private final ProductService products;
 
-    public CartService(RedisTemplate<String, String> redis, ObjectMapper mapper, ProductService products) {
+    public CartService(@Qualifier("redisTemplate") RedisTemplate<String, String> redis, ObjectMapper mapper, ProductService products) {
         this.redis = redis;
         this.mapper = mapper;
         this.products = products;

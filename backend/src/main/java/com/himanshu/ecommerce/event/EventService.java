@@ -1,5 +1,6 @@
 package com.himanshu.ecommerce.event;
 
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 
@@ -16,7 +17,7 @@ public class EventService {
 
     private final RedisTemplate<String, String> redis;
 
-    public EventService(RedisTemplate<String, String> redis) {
+    public EventService(@Qualifier("redisTemplate") RedisTemplate<String, String> redis) {
         this.redis = redis;
     }
 
