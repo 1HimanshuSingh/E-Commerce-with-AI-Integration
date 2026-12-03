@@ -1,0 +1,72 @@
+# Render Blueprint — deploys the Spring Boot backend.
+# Usage: Render Dashboard -> New -> Blueprint -> select this repo.
+# Managed Postgres + Redis are created automatically.
+# MongoDB (Atlas) and Qdrant (Qdrant Cloud) must be provisioned externally
+# and their URLs added as env vars below.
+
+services:
+  - type: web
+    name: ecommerce-backend
+    env: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    plan: starter
+    healthCheckPath: /swagger-ui.html
+    envVars:
+      - key: SERVER_PORT
+        value: 8080
+      - key: DB_POSTGRES_URL
+        fromDatabase:
+          name: ecommerce-postgres
+          property: connectionString
+      - key: DB_POSTGRES_USER
+        fromDatabase:
+          name: ecommerce-postgres
+          property: user
+      - key: DB_POSTGRES_PASSWORD
+        fromDatabase:
+          name: ecommerce-postgres
+          property: password
+      - key: REDIS_HOST
+        fromService:
+          name: ecommerce-redis
+          type: redis
+          property: host
+      - key: REDIS_PORT
+        fromService:
+          name: ecommerce-redis
+          type: redis
+          property: port
+      - key: DB_MONGO_URI
+        sync: false
+      - key: QDRANT_HOST
+        sync: false
+      - key: QDRANT_PORT
+        value: 6334
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRATION_MINUTES
+        value: 120
+      - key: STRIPE_API_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_CURRENCY
+        value: usd
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_BASE_URL
+        value: https://api.openai.com
+      - key: OPENAI_CHAT_MODEL
+        value: gpt-4o-mini
+      - key: OPENAI_EMBEDDING_MODEL
+        value: text-embedding-3-small
+
+databases:
+  - name: ecommerce-postgres
+    databaseName: ecommerce
+    user: ecommerce
+    plan: free
+
+  - name: ecommerce-redis
+    plan: free
