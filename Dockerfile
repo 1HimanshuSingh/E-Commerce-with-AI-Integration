@@ -13,5 +13,5 @@ COPY --from=build /app/backend/target/*.jar app.jar
 RUN chown appuser:appgroup app.jar
 USER appuser
 EXPOSE 8080
-ENV JAVA_OPTS="-XX:MaxRAMPercentage=75 -Djava.security.egd=file:/dev/./urandom"
+ENV JAVA_OPTS="-XX:MaxRAMPercentage=75 -Djava.security.egd=file:/dev/./urandom -Dspring.profiles.active=prod"
 ENTRYPOINT ["sh", "-c", "java $JAVA_OPTS -jar app.jar"]
