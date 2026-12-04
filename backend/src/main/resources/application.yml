@@ -16,6 +16,7 @@ spring:
     properties:
       hibernate:
         format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
   data:
     mongodb:
       uri: ${DB_MONGO_URI:mongodb://ecommerce:ecommerce@localhost:27017/ecommerce?authSource=admin}
@@ -49,7 +50,7 @@ app:
     webhook-secret: ${STRIPE_WEBHOOK_SECRET:whsec_replace_me}
     currency: ${STRIPE_CURRENCY:usd}
   cors:
-    allowed-origins: http://localhost:5173,http://localhost:3000
+    allowed-origins: https://*.vercel.app,http://localhost:5173,http://localhost:3000
 
 springdoc:
   swagger-ui:
