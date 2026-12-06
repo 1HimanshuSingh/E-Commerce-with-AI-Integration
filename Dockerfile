@@ -1,7 +1,8 @@
 # Root-level Dockerfile for Render - builds backend from subdirectory
-ARG CACHE_BUST=2026-12-06-2
+ARG CACHE_BUST=2026-12-06-3
 FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /app
+RUN echo "Cache bust: ${CACHE_BUST}"
 COPY backend/pom.xml ./backend/
 RUN mvn -q -e -DskipTests -f backend/pom.xml dependency:go-offline
 COPY backend/src ./backend/src
