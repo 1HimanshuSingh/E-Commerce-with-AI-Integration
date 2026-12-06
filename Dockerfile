@@ -2,6 +2,7 @@
 FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /app
 COPY backend/pom.xml ./backend/
+# Cache bust: 2026-12-06
 RUN mvn -q -e -DskipTests -f backend/pom.xml dependency:go-offline
 COPY backend/src ./backend/src
 RUN mvn -q -e -DskipTests -f backend/pom.xml package
