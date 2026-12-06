@@ -2,7 +2,7 @@
 
 Full-stack e-commerce with a **Spring Boot (Java 25)** backend, polyglot persistence
 (PostgreSQL + MongoDB + Redis + Qdrant), an **AI recommendation engine** (collaborative
-filtering + LLM shopping assistant), **Stripe** payments, and a **React + Vite + Tailwind**
+filtering + LLM shopping assistant), **Razorpay** payments, and a **React + Vite + Tailwind**
 red/grey frontend.
 
 ## Architecture
@@ -15,7 +15,7 @@ red/grey frontend.
 | Cart / Session / Rate-limit | Redis |
 | Vectors (similarity, "also buy") | Qdrant |
 | AI        | Collaborative filtering + OpenAI-compatible LLM (chat, descriptions, embeddings) |
-| Payments  | Stripe Checkout (test mode) |
+| Payments  | Razorpay Checkout (test mode) |
 | Frontend  | React 18 + TypeScript + Vite + Tailwind (red/grey) |
 | Runtime   | Docker Compose (one command) |
 
@@ -49,6 +49,6 @@ frontend/              # Vite React SPA
 
 ## Notes
 
-- Stripe keys are required to exercise checkout; the flow returns a clear error if absent.
+- Razorpay keys are required to exercise checkout; the flow returns a clear error if absent.
 - LLM features degrade gracefully when `OPENAI_API_KEY` is unset (recommendations still work
   via collaborative filtering).
