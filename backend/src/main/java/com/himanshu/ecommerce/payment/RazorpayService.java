@@ -3,6 +3,7 @@ package com.himanshu.ecommerce.payment;
 import com.razorpay.Order;
 import com.razorpay.RazorpayClient;
 import com.razorpay.RazorpayException;
+import org.json.JSONObject;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
@@ -36,14 +37,14 @@ public class RazorpayService {
                 .mapToInt(li -> (int) Math.round(li.price() * li.qty() * 100))
                 .sum();
 
-        com.razorpay.Order order = new com.razorpay.Order();
-        order.put("amount", amountPaise);
-        order.put("currency", currency);
-        order.put("receipt", orderId);
-        order.put("payment_capture", 1);
-        order.put("notes", new org.json.JSONObject().put("orderId", orderId));
+        JSONObject orderRequest = new JSONObject();
+        orderRequest.put("amount", amountPaise);
+        orderRequest.put("currency", currency);
+        orderRequest.put("receipt", orderId);
+        orderRequest.put("payment_capture", 1);
+        orderRequest.put("notes", new JSONObject().put("orderId", orderId));
 
-        return client.Orders.create(order.toJson());
+        return client.Orders.create(orderRequest);
     }
 
     public boolean verifyWebhookSignature(String payload, String signature) {

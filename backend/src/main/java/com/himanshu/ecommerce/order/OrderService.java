@@ -4,7 +4,6 @@ import com.himanshu.ecommerce.cart.CartItem;
 import com.himanshu.ecommerce.cart.CartService;
 import com.himanshu.ecommerce.inventory.InventoryService;
 import com.himanshu.ecommerce.payment.RazorpayService;
-import com.razorpay.Order as RazorpayOrder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -47,7 +46,7 @@ public class OrderService {
             List<RazorpayService.LineItem> lineItems = items.stream()
                     .map(ci -> new RazorpayService.LineItem(ci.getName(), ci.getPrice(), (long) ci.getQty()))
                     .toList();
-            RazorpayOrder rzOrder = razorpay.createOrder(order.getId(), lineItems);
+            com.razorpay.Order rzOrder = razorpay.createOrder(order.getId(), lineItems);
             order.setRazorpayOrderId(rzOrder.get("id"));
             orders.save(order);
             carts.clear(cartId);
