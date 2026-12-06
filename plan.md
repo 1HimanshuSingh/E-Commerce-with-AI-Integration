@@ -1,7 +1,7 @@
 # E-Commerce Platform with AI — Implementation Plan
 
 ## Goal
-A full-stack, polyglot-persistence e-commerce app: **Spring Boot (Java 21)** backend,
+A full-stack, polyglot-persistence e-commerce app: **Spring Boot (Java 25)** backend,
 **React + Vite + TS + Tailwind** red/grey frontend, **AI** that tracks what customers
 browse/buy and drives suggestions (collaborative filtering + LLM shopping assistant),
 **real Stripe** payments, all running via **Docker Compose**.
@@ -27,7 +27,7 @@ backend/    Spring Boot (Maven), pkg com.himanshu.ecommerce
 frontend/   Vite React TS
 ```
 
-## Backend design (Spring Boot 3.3+, Java 21, Maven)
+## Backend design (Spring Boot 3.3+, Java 25, Maven)
 - Packages: `catalog`, `inventory`, `cart`, `order`, `payment`, `user` (auth),
   `event` (behavior tracking), `recommendation` (CF), `assistant` (LLM), `common`.
 - Spring Security + JWT (jjwt). REST + springdoc OpenAPI at `/swagger-ui.html`.

@@ -7,5 +7,5 @@ import java.util.Optional;
 
 public interface OrderRepository extends JpaRepository<Order, String> {
     List<Order> findByUserIdOrderByCreatedAtDesc(String userId);
-    Optional<Order> findByStripeSessionId(String sessionId);
+    Optional<Order> findByRazorpayOrderId(String orderId);
 }

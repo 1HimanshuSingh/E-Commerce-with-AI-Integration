@@ -3,7 +3,8 @@ package com.himanshu.ecommerce.order;
 import com.himanshu.ecommerce.cart.CartItem;
 import com.himanshu.ecommerce.cart.CartService;
 import com.himanshu.ecommerce.inventory.InventoryService;
-import com.himanshu.ecommerce.payment.StripeService;
+import com.himanshu.ecommerce.payment.RazorpayService;
+import com.razorpay.Order as RazorpayOrder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,14 +16,14 @@ public class OrderService {
     private final CartService carts;
     private final InventoryService inventory;
     private final OrderRepository orders;
-    private final StripeService stripe;
+    private final RazorpayService razorpay;
 
     public OrderService(CartService carts, InventoryService inventory,
-                        OrderRepository orders, StripeService stripe) {
+                        OrderRepository orders, RazorpayService razorpay) {
         this.carts = carts;
         this.inventory = inventory;
         this.orders = orders;
-        this.stripe = stripe;
+        this.razorpay = razorpay;
     }
 
     @Transactional
@@ -43,22 +44,22 @@ public class OrderService {
         orders.save(order);
 
         try {
-            List<StripeService.LineItem> lineItems = items.stream()
-                    .map(ci -> new StripeService.LineItem(ci.getName(), ci.getPrice(), (long) ci.getQty()))
+            List<RazorpayService.LineItem> lineItems = items.stream()
+                    .map(ci -> new RazorpayService.LineItem(ci.getName(), ci.getPrice(), (long) ci.getQty()))
                     .toList();
-            var session = stripe.createCheckout(order.getId(), lineItems);
-            order.setStripeSessionId(session.getId());
+            RazorpayOrder rzOrder = razorpay.createOrder(order.getId(), lineItems);
+            order.setRazorpayOrderId(rzOrder.get("id"));
             orders.save(order);
             carts.clear(cartId);
-            return new CheckoutResult(order.getId(), session.getId(), session.getUrl());
+            return new CheckoutResult(order.getId(), rzOrder.get("id"), rzOrder.get("amount").toString());
         } catch (Exception e) {
-            throw new RuntimeException("Failed to create Stripe session: " + e.getMessage(), e);
+            throw new RuntimeException("Failed to create Razorpay order: " + e.getMessage(), e);
         }
     }
 
     @Transactional
-    public void handleWebhook(String sessionId, boolean paid) {
-        orders.findByStripeSessionId(sessionId).ifPresent(o -> {
+    public void handleWebhook(String orderId, boolean paid) {
+        orders.findByRazorpayOrderId(orderId).ifPresent(o -> {
             o.setStatus(paid ? "PAID" : "FAILED");
             orders.save(o);
         });

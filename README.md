@@ -1,6 +1,6 @@
 # E-Commerce Platform with AI
 
-Full-stack e-commerce with a **Spring Boot (Java 21)** backend, polyglot persistence
+Full-stack e-commerce with a **Spring Boot (Java 25)** backend, polyglot persistence
 (PostgreSQL + MongoDB + Redis + Qdrant), an **AI recommendation engine** (collaborative
 filtering + LLM shopping assistant), **Stripe** payments, and a **React + Vite + Tailwind**
 red/grey frontend.
@@ -9,7 +9,7 @@ red/grey frontend.
 
 | Layer     | Choice |
 |-----------|--------|
-| Backend   | Spring Boot 3.3, Java 21, Maven, Spring Security + JWT, Spring AI |
+| Backend   | Spring Boot 3.3, Java 25, Maven, Spring Security + JWT, Spring AI |
 | Catalog   | MongoDB (flexible product documents) |
 | Orders / Users / Payments / Inventory | PostgreSQL |
 | Cart / Session / Rate-limit | Redis |

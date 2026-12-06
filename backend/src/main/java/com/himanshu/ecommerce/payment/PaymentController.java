@@ -1,6 +1,5 @@
 package com.himanshu.ecommerce.payment;
 
-import com.stripe.model.Event;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.ResponseEntity;
@@ -15,15 +14,15 @@ import com.himanshu.ecommerce.order.OrderService;
 public class PaymentController {
 
     private final OrderService orders;
-    private final StripeService stripe;
+    private final RazorpayService razorpay;
 
-    public PaymentController(OrderService orders, StripeService stripe) {
+    public PaymentController(OrderService orders, RazorpayService razorpay) {
         this.orders = orders;
-        this.stripe = stripe;
+        this.razorpay = razorpay;
     }
 
     @PostMapping("/checkout")
-    @Operation(summary = "Create a Stripe Checkout session from the cart")
+    @Operation(summary = "Create a Razorpay Order from the cart")
     public OrderService.CheckoutResult checkout(
             Authentication auth,
             @RequestHeader(value = "X-Cart-Id", required = false) String header,
@@ -40,23 +39,35 @@ public class PaymentController {
     }
 
     @PostMapping("/webhook")
-    @Operation(summary = "Stripe webhook endpoint")
+    @Operation(summary = "Razorpay webhook endpoint")
     public ResponseEntity<String> webhook(@RequestBody String payload,
-                                          @RequestHeader("Stripe-Signature") String sig) {
+                                          @RequestHeader("X-Razorpay-Signature") String signature) {
         try {
-            Event event = stripe.constructEvent(payload, sig);
-            String type = event.getType();
-            if ("checkout.session.completed".equals(type) || "checkout.session.expired".equals(type)) {
-                boolean paid = "checkout.session.completed".equals(type);
-                event.getDataObjectDeserializer().getObject().ifPresent(obj -> {
-                    if (obj instanceof com.stripe.model.checkout.Session s) {
-                        orders.handleWebhook(s.getId(), paid);
-                    }
-                });
+            if (!razorpay.verifyWebhookSignature(payload, signature)) {
+                return ResponseEntity.badRequest().body("Invalid signature");
+            }
+
+            org.json.JSONObject json = new org.json.JSONObject(payload);
+            String event = json.getString("event");
+            org.json.JSONObject payment = json.getJSONObject("payload")
+                    .getJSONObject("payment")
+                    .getJSONObject("entity");
+
+            String orderId = payment.getString("order_id");
+            boolean paid = "payment.captured".equals(event);
+
+            if ("payment.captured".equals(event) || "payment.failed".equals(event)) {
+                orders.handleWebhook(orderId, paid);
             }
             return ResponseEntity.ok("received");
         } catch (Exception e) {
             return ResponseEntity.badRequest().body("webhook error: " + e.getMessage());
         }
+    }
+
+    @GetMapping("/key")
+    @Operation(summary = "Get Razorpay key ID for frontend")
+    public ResponseEntity<String> getKeyId() {
+        return ResponseEntity.ok(System.getenv().getOrDefault("RAZORPAY_KEY_ID", "rzp_test_dummy"));
     }
 }

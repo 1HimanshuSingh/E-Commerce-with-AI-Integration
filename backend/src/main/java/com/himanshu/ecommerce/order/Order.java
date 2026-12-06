@@ -16,8 +16,8 @@ public class Order {
     private String email;
     private String status = "PENDING";
     private double total;
-    private String currency = "usd";
-    private String stripeSessionId;
+    private String currency = "inr";
+    private String razorpayOrderId;
     private Instant createdAt = Instant.now();
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
@@ -36,8 +36,8 @@ public class Order {
     public void setTotal(double total) { this.total = total; }
     public String getCurrency() { return currency; }
     public void setCurrency(String currency) { this.currency = currency; }
-    public String getStripeSessionId() { return stripeSessionId; }
-    public void setStripeSessionId(String stripeSessionId) { this.stripeSessionId = stripeSessionId; }
+    public String getRazorpayOrderId() { return razorpayOrderId; }
+    public void setRazorpayOrderId(String razorpayOrderId) { this.razorpayOrderId = razorpayOrderId; }
     public Instant getCreatedAt() { return createdAt; }
     public void setCreatedAt(Instant createdAt) { this.createdAt = createdAt; }
     public List<OrderItem> getItems() { return items; }

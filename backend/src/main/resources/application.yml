@@ -45,12 +45,16 @@ app:
   jwt:
     secret: ${JWT_SECRET:change-me-to-a-long-random-string-at-least-32-bytes}
     expiration-minutes: ${JWT_EXPIRATION_MINUTES:120}
-  stripe:
-    api-key: ${STRIPE_API_KEY:sk_test_replace_me}
-    webhook-secret: ${STRIPE_WEBHOOK_SECRET:whsec_replace_me}
-    currency: ${STRIPE_CURRENCY:usd}
   cors:
     allowed-origins: https://*.vercel.app,http://localhost:5173,http://localhost:3000
+
+  razorpay:
+    key-id: ${RAZORPAY_KEY_ID:rzp_test_dummy}
+    key-secret: ${RAZORPAY_KEY_SECRET:dummy_secret}
+    webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:whsec_dummy}
+    currency: ${RAZORPAY_CURRENCY:inr}
+    success-url: ${RAZORPAY_SUCCESS_URL:http://localhost:5173/orders?success=1}
+    cancel-url: ${RAZORPAY_CANCEL_URL:http://localhost:5173/cart?canceled=1}
 
 springdoc:
   swagger-ui:

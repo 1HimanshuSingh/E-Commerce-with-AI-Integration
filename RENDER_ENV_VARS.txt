@@ -1,0 +1,46 @@
+# ============================================
+# RENDER DASHBOARD ENV VARS (copy/paste each)
+# ============================================
+# Go to: https://dashboard.render.com → ecommerce-backend → Environment
+# Click "Add Environment Variable" for each row below
+# Type: "sync: false" for all
+
+# --- PostgreSQL (Render managed) ---
+# Get from: Render Dashboard → Databases → ecommerce-postgres
+DB_POSTGRES_URL=postgresql://user:pass@host:5432/db
+DB_POSTGRES_USER=ecommerce
+DB_POSTGRES_PASSWORD=your-password-here
+
+# --- MongoDB Atlas ---
+DB_MONGO_URI=mongodb+srv://user:pass@cluster.mongodb.net/ecommerce?authSource=admin
+
+# --- Qdrant Cloud ---
+QDRANT_HOST=https://your-cluster.qdrant.io
+QDRANT_PORT=6334
+QDRANT_API_KEY=your-qdrant-api-key
+
+# --- Redis (auto-injected by Blueprint, but set if needed) ---
+REDIS_HOST=localhost
+REDIS_PORT=6379
+
+# --- JWT (REQUIRED - generate 32+ char random string) ---
+JWT_SECRET=your-super-secret-jwt-key-at-least-32-bytes-long-change-this
+JWT_EXPIRATION_MINUTES=120
+
+# --- Stripe ---
+STRIPE_API_KEY=sk_test_your-stripe-secret-key
+STRIPE_WEBHOOK_SECRET=whsec_add-after-stripe-webhook-registration
+STRIPE_CURRENCY=usd
+
+# --- OpenAI ---
+OPENAI_API_KEY=sk-your-openai-api-key
+OPENAI_BASE_URL=https://api.openai.com
+OPENAI_CHAT_MODEL=gpt-4o-mini
+OPENAI_EMBEDDING_MODEL=text-embedding-3-small
+
+# --- Server ---
+SERVER_PORT=8080
+SPRING_PROFILES_ACTIVE=prod
+
+# --- CORS (update with your Vercel URL after frontend deploy) ---
+ALLOWED_ORIGINS=https://*.vercel.app,http://localhost:5173,http://localhost:3000
