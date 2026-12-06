@@ -18,7 +18,7 @@
     <description>E-Commerce backend with AI</description>
 
     <properties>
-        <java.version>25</java.version>
+        <java.version>17</java.version>
         <spring-ai.version>1.0.0-M3</spring-ai.version>
         <jjwt.version>0.12.6</jjwt.version>
     </properties>
@@ -149,6 +149,12 @@
             <id>spring-milestones</id>
             <name>Spring Milestones</name>
             <url>https://repo.spring.io/milestone</url>
+            <snapshots><enabled>false</enabled></snapshots>
+        </repository>
+        <repository>
+            <id>central</id>
+            <name>Maven Central</name>
+            <url>https://repo.maven.apache.org/maven2</url>
             <snapshots><enabled>false</enabled></snapshots>
         </repository>
     </repositories>
