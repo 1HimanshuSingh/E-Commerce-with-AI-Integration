@@ -1,12 +1,12 @@
 # Root-level Dockerfile for Render - builds backend from subdirectory
-FROM maven:3.9-eclipse-temurin-21 AS build
+FROM maven:3.9-eclipse-temurin-17 AS build
 WORKDIR /app
 COPY backend/pom.xml ./backend/
 RUN mvn -q -e -DskipTests -f backend/pom.xml dependency:go-offline
 COPY backend/src ./backend/src
 RUN mvn -q -e -DskipTests -f backend/pom.xml package
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:17-jre
 WORKDIR /app
 RUN groupadd -r appgroup && useradd -r -g appgroup appuser
 COPY --from=build /app/backend/target/*.jar app.jar
