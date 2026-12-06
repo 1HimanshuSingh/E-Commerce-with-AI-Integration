@@ -90,7 +90,7 @@
         <dependency>
             <groupId>com.razorpay</groupId>
             <artifactId>razorpay-java</artifactId>
-            <version>1.3.12</version>
+            <version>1.3.9</version>
         </dependency>
 
         <!-- OpenAPI -->
