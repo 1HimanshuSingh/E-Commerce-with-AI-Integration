@@ -1,28 +1,28 @@
 # E-Commerce Platform with AI
 
-Full-stack e-commerce with a **Spring Boot (Java 25)** backend, polyglot persistence
+Full-stack e-commerce with a **Spring Boot (Java 17)** backend, polyglot persistence
 (PostgreSQL + MongoDB + Redis + Qdrant), an **AI recommendation engine** (collaborative
-filtering + LLM shopping assistant), **Stripe** payments, and a **React + Vite + Tailwind**
+filtering + LLM shopping assistant), **Razorpay** payments, and a **React + Vite + Tailwind**
 red/grey frontend.
 
 ## Architecture
 
 | Layer     | Choice |
 |-----------|--------|
-| Backend   | Spring Boot 3.3, Java 25, Maven, Spring Security + JWT, Spring AI |
+| Backend   | Spring Boot 3.5, Java 17, Maven, Spring Security + JWT, Spring AI |
 | Catalog   | MongoDB (flexible product documents) |
 | Orders / Users / Payments / Inventory | PostgreSQL |
 | Cart / Session / Rate-limit | Redis |
 | Vectors (similarity, "also buy") | Qdrant |
 | AI        | Collaborative filtering + OpenAI-compatible LLM (chat, descriptions, embeddings) |
-| Payments  | Stripe Checkout (test mode) |
+| Payments  | Razorpay (test mode, India) |
 | Frontend  | React 18 + TypeScript + Vite + Tailwind (red/grey) |
 | Runtime   | Docker Compose (one command) |
 
 ## Quick start
 
 ```bash
-cp .env.example .env       # fill in STRIPE_* and OPENAI_* keys
+cp .env.example .env       # fill in RAZORPAY_* and OPENAI_* keys
 docker compose up --build
 ```
 
@@ -42,13 +42,14 @@ frontend/              # Vite React SPA
 
 - `/api/catalog/*` — products & categories (Mongo)
 - `/api/cart/*` — Redis-backed cart
-- `/api/orders/*`, `/api/payments/*` — orders + Stripe checkout + webhook
+- `/api/orders/*`, `/api/payments/*` — orders + Razorpay checkout + webhook
 - `/api/events` — behavior tracking (view / cart / purchase)
 - `/api/recommendations/*` — "for you" & "customers also buy"
 - `/api/assistant/chat` — LLM shopping assistant
 
 ## Notes
 
-- Stripe keys are required to exercise checkout; the flow returns a clear error if absent.
+- Razorpay keys are required to exercise checkout; the flow returns a clear error if absent.
 - LLM features degrade gracefully when `OPENAI_API_KEY` is unset (recommendations still work
   via collaborative filtering).
+- See `RAZORPAY_SETUP.md` for Render + Vercel deployment steps.
