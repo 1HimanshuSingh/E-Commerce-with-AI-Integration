@@ -8,7 +8,7 @@ red/grey frontend.
 ## Live URLs
 
 - Frontend (Vercel): https://e-commerce-with-ai-integration-y8ps.vercel.app/
-- Backend API (Render): https://<your-render-backend-url>.onrender.com/api
+- Backend API (Render): https://e-commerce-with-ai-integration.onrender.com/api
 
 ## Architecture
 
@@ -64,7 +64,7 @@ Set these env vars in Vercel Dashboard → Project → Settings → Environment 
 
 | Key | Value |
 |-----|-------|
-| `VITE_API_BASE_URL` | `https://<your-render-backend-url>.onrender.com/api` |
+| `VITE_API_BASE_URL` | `https://e-commerce-with-ai-integration.onrender.com/api` |
 | `VITE_RAZORPAY_KEY_ID` | `<razorpay-key-id>` |
 
 ## Repo layout
