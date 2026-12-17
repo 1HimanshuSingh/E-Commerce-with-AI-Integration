@@ -31,10 +31,6 @@ cp .env.example .env       # fill in RAZORPAY_* and OPENAI_* keys
 docker compose up --build
 ```
 
-- Frontend: http://localhost:5173
-- Backend API: http://localhost:8080/api
-- Swagger UI: http://localhost:8080/swagger-ui.html
-
 ## Production deployment
 
 ### Render (Backend)
